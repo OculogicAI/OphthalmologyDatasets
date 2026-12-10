@@ -88,6 +88,11 @@ for dataset in datasets:
         value = markdown_text(dataset.get(field)) or "Not specified"
         lines.append(f"| {field} | {value} |")
 
+    for field in ("Disease Coverage", "Primary Task"):
+        value = markdown_text(dataset.get(field))
+        if value:
+            lines.append(f"| {field} | {value} |")
+
     lines.extend([
         "",
         "## Resources",
@@ -136,6 +141,12 @@ for column, page_name in dimensions.items():
         "",
     ]
 
+    if page_name == "disease":
+        lines.extend([
+            "Datasets are grouped by the disease samples they contain. A dataset may appear in multiple groups; this does not mean all its samples belong to that disease or that it is designed primarily for disease diagnosis.",
+            "",
+        ])
+
     for tag in sorted(groups, key=str.casefold):
         lines.extend([
             f"## {tag}",
@@ -152,11 +163,21 @@ for column, page_name in dimensions.items():
             filename = safe_filename(name) + ".md"
             link = f"../datasets/{quote(filename)}"
 
+            disease = markdown_text(dataset.get("Disease / Condition"))
+            coverage = markdown_text(dataset.get("Disease Coverage"))
+            if coverage:
+                disease += f"<br>**Sample composition:** {coverage}"
+
+            task = markdown_text(dataset.get("Task"))
+            primary_task = markdown_text(dataset.get("Primary Task"))
+            if primary_task:
+                task = f"**Primary task:** {primary_task}<br>Supported tasks: {task}"
+
             lines.append(
                 f"| [{markdown_text(name)}]({link})"
                 f" | {markdown_text(dataset.get('Modality'))}"
-                f" | {markdown_text(dataset.get('Disease / Condition'))}"
-                f" | {markdown_text(dataset.get('Task'))}"
+                f" | {disease}"
+                f" | {task}"
                 f" | {markdown_text(dataset.get('Access'))} |"
             )
 

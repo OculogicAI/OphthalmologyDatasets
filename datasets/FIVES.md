@@ -19,6 +19,8 @@
 | Size | 800 fundus images; 600 training / 200 test |
 | Patients / Eyes | 573 subjects / eyes not specified |
 | Access | Open |
+| Disease Coverage | Diabetic Retinopathy: 200 images; Glaucoma: 200 images; AMD: 200 images; Normal controls: 200 images (800 total) |
+| Primary Task | Retinal vessel segmentation |
 
 ## Resources
 
